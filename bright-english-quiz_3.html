@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright English Quiz — 30 Beginner Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FFC93C;
+    --coral:#FF6B6B;
+    --teal:#2EC4B6;
+    --grape:#9B5DE5;
+    --sky:#4D96FF;
+    --ink:#1B1B3A;
+    --ink-soft:#4A4768;
+    --cream:#FFFDF7;
+    --muted:#E5E1D6;
+    --green:#1FAE5C;
+    --green-bg:#E5F8EC;
+    --red:#E0473F;
+    --red-bg:#FDEAE9;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Nunito',sans-serif;
+    background: linear-gradient(180deg, #FFF6E0 0%, #FFF0E8 45%, #EFF7FF 100%);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:32px 16px 64px;
+  }
+  .app{
+    width:100%;
+    max-width:620px;
+  }
+  header{
+    text-align:center;
+    margin-bottom:18px;
+  }
+  .eyebrow{
+    font-family:'Nunito',sans-serif;
+    font-weight:800;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:12.5px;
+    color:var(--coral);
+    margin:0 0 8px;
+  }
+  h1{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:clamp(28px,6vw,38px);
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  h1 span{ color:var(--grape); }
+  .subtitle{
+    font-size:15.5px;
+    color:var(--ink-soft);
+    margin:0;
+    line-height:1.5;
+  }
+
+  .meter-wrap{
+    background:var(--cream);
+    border:2px solid #F2EDDD;
+    border-radius:24px;
+    padding:18px 18px 8px;
+    margin:24px 0 18px;
+    box-shadow:0 10px 24px -16px rgba(27,27,58,.25);
+  }
+  #rainbow{ display:block; width:100%; height:auto; }
+  .meter-stats{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    margin-top:-6px;
+    padding-bottom:6px;
+  }
+  .meter-stats .qcount{ color:var(--ink-soft); }
+  .meter-stats .score{ color:var(--coral); }
+
+  .card{
+    background:var(--cream);
+    border:2px solid #F2EDDD;
+    border-radius:24px;
+    padding:26px 24px 22px;
+    box-shadow:0 14px 30px -18px rgba(27,27,58,.3);
+    animation:rise .35s ease both;
+  }
+  @keyframes rise{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  .question{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:600;
+    font-size:clamp(19px,4.4vw,22px);
+    line-height:1.4;
+    margin:0 0 20px;
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  @media (max-width:440px){
+    .options{ grid-template-columns:1fr; }
+  }
+
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-align:left;
+    width:100%;
+    background:#fff;
+    border:2.5px solid var(--opt-color, var(--muted));
+    border-radius:16px;
+    padding:12px 14px;
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    font-size:15.5px;
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .opt:hover:not(:disabled){ background:color-mix(in srgb, var(--opt-color) 10%, white); }
+  .opt:active:not(:disabled){ transform:scale(.97); }
+  .opt:focus-visible{ outline:3px solid var(--sky); outline-offset:2px; }
+  .opt:disabled{ cursor:default; }
+
+  .badge{
+    flex:none;
+    width:28px; height:28px;
+    border-radius:50%;
+    background:var(--opt-color, var(--muted));
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:14px;
+  }
+
+  .opt.correct{ background:var(--green-bg); border-color:var(--green); }
+  .opt.correct .badge{ background:var(--green); }
+  .opt.incorrect{ background:var(--red-bg); border-color:var(--red); }
+  .opt.incorrect .badge{ background:var(--red); }
+
+  .feedback{
+    min-height:22px;
+    margin:16px 2px 4px;
+    font-weight:800;
+    font-family:'Baloo 2',sans-serif;
+    font-size:15px;
+  }
+  .feedback.correct{ color:var(--green); }
+  .feedback.incorrect{ color:var(--red); }
+
+  .next-btn{
+    width:100%;
+    margin-top:8px;
+    padding:14px;
+    border:none;
+    border-radius:16px;
+    background:var(--ink);
+    color:#fff;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:16px;
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .12s ease;
+  }
+  .next-btn.show{ opacity:1; pointer-events:auto; }
+  .next-btn:active{ transform:scale(.98); }
+  .next-btn:focus-visible{ outline:3px solid var(--sky); outline-offset:2px; }
+
+  .result{
+    background:var(--cream);
+    border:2px solid #F2EDDD;
+    border-radius:24px;
+    padding:34px 26px;
+    text-align:center;
+    box-shadow:0 14px 30px -18px rgba(27,27,58,.3);
+    animation:rise .4s ease both;
+    position:relative;
+    overflow:hidden;
+  }
+  .result h2{
+    font-family:'Baloo 2',sans-serif;
+    font-size:24px;
+    margin:12px 0 6px;
+  }
+  .result .big-score{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:54px;
+    margin:6px 0;
+    color:var(--grape);
+  }
+  .result .pct{ font-size:15px; color:var(--ink-soft); margin:0 0 14px; }
+
+  .level-badge{
+    display:inline-block;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    padding:7px 20px;
+    border-radius:999px;
+    border:2px solid var(--level-color, var(--grape));
+    background: color-mix(in srgb, var(--level-color, var(--grape)) 16%, white);
+    color:var(--ink);
+    margin:2px 0 12px;
+  }
+  .result p.msg{ font-size:15.5px; color:var(--ink-soft); max-width:420px; margin:0 auto 22px; line-height:1.6; }
+  .restart-btn{
+    border:none;
+    background:var(--coral);
+    color:#fff;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:15.5px;
+    padding:13px 26px;
+    border-radius:14px;
+    cursor:pointer;
+  }
+  .restart-btn:active{ transform:scale(.98); }
+  .restart-btn:focus-visible{ outline:3px solid var(--sky); outline-offset:2px; }
+
+  [hidden]{ display:none !important; }
+
+  .confetti{
+    position:absolute; top:-10px; width:8px; height:14px; border-radius:2px;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(420px) rotate(420deg); opacity:0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card, .result{ animation:none; }
+    .confetti{ animation:none; display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <p class="eyebrow">Beginner level · 30 questions</p>
+    <h1>Bright <span>English</span> Quiz</h1>
+    <p class="subtitle">Answer all 30 questions and watch your rainbow grow with every correct answer.</p>
+  </header>
+
+  <div class="meter-wrap">
+    <svg id="rainbow" viewBox="0 0 320 165" aria-hidden="true"></svg>
+    <div class="meter-stats">
+      <span class="qcount" id="qcount">Question 1 of 30</span>
+      <span class="score" id="scoreLabel">Score: 0</span>
+    </div>
+  </div>
+
+  <div class="card" id="quizCard">
+    <p class="question" id="questionText"></p>
+    <div class="options" id="optionsGrid"></div>
+    <p class="feedback" id="feedback"></p>
+    <button class="next-btn" id="nextBtn">Next question</button>
+  </div>
+
+  <div class="result" id="resultScreen" hidden>
+    <p class="eyebrow" style="margin-bottom:4px;">Quiz complete</p>
+    <h2 id="resultTitle">Nice work!</h2>
+    <p class="big-score" id="resultScore">0 / 30</p>
+    <div class="level-badge" id="levelBadge">A1 · Beginner</div>
+    <p class="pct" id="resultPct">0% correct</p>
+    <p class="msg" id="resultMsg"></p>
+    <button class="restart-btn" id="restartBtn">Try again</button>
+  </div>
+
+</div>
+
+<script>
+const questionBank = [
+  {q:"What is the opposite of 'big'?", o:["Small","Tall","Long","Short"], a:0},
+  {q:"Choose the correct word: 'She ___ a teacher.'", o:["am","is","are","be"], a:1},
+  {q:"What color is the sky on a clear day?", o:["Green","Blue","Red","Yellow"], a:1},
+  {q:"What is the plural of 'cat'?", o:["Cats","Cates","Catss","Caties"], a:0},
+  {q:"Which word means 'very happy'?", o:["Sad","Angry","Glad","Tired"], a:2},
+  {q:"Complete: 'I ___ to school every day.'", o:["go","goes","going","went"], a:0},
+  {q:"What do you call the first meal of the day?", o:["Lunch","Dinner","Breakfast","Snack"], a:2},
+  {q:"Choose the correct question word: '___ is your name?'", o:["What","Where","When","Who"], a:0},
+  {q:"What is the opposite of 'hot'?", o:["Warm","Cold","Wet","Dry"], a:1},
+  {q:"Complete: 'There ___ five books on the table.'", o:["is","are","am","be"], a:1},
+  {q:"Which animal says 'moo'?", o:["Dog","Cat","Cow","Bird"], a:2},
+  {q:"What is the past tense of 'go'?", o:["Goed","Gone","Went","Going"], a:2},
+  {q:"Choose the correct article: 'I have ___ apple.'", o:["a","an","the","no article"], a:1},
+  {q:"Monday, Tuesday, Wednesday — these are:", o:["Months","Days","Seasons","Colors"], a:1},
+  {q:"What do you use to write?", o:["Spoon","Pen","Plate","Shoe"], a:1},
+  {q:"What is the opposite of 'open'?", o:["Close","Closed","Closing","Closes"], a:1},
+  {q:"Choose the correct sentence:", o:["He don't like tea.","He doesn't likes tea.","He doesn't like tea.","He not like tea."], a:2},
+  {q:"How many days are there in a week?", o:["5","6","7","8"], a:2},
+  {q:"Which one is a fruit?", o:["Carrot","Potato","Apple","Onion"], a:2},
+  {q:"Complete: 'My brother ___ tall.'", o:["is","are","am","be"], a:0},
+  {q:"What is the plural of 'child'?", o:["Childs","Childes","Children","Childrens"], a:2},
+  {q:"What is the opposite of 'fast'?", o:["Quick","Slow","Strong","Loud"], a:1},
+  {q:"Complete: 'She ___ play the piano.'", o:["can","cans","canning","could"], a:0},
+  {q:"What time of day is it when the sun rises?", o:["Night","Morning","Evening","Noon"], a:1},
+  {q:"Choose the correct preposition: 'The book is ___ the table.'", o:["in","on","at","under"], a:1},
+  {q:"What do we call a person who teaches students?", o:["Doctor","Teacher","Driver","Farmer"], a:1},
+  {q:"What is the opposite of 'young'?", o:["New","Old","Big","Tall"], a:1},
+  {q:"Choose the correct sentence:", o:["They is happy.","They am happy.","They are happy.","They be happy."], a:2},
+  {q:"What is the color of grass?", o:["Blue","Red","Green","Black"], a:2},
+  {q:"Complete: 'I ___ my homework yesterday.'", o:["do","does","did","doing"], a:2},
+  {q:"What is the opposite of 'happy'?", o:["Sad","Glad","Funny","Tired"], a:0},
+  {q:"Choose the correct word: 'They ___ from Uzbekistan.'", o:["is","am","are","be"], a:2},
+  {q:"What is the plural of 'box'?", o:["Boxs","Boxes","Boxies","Box"], a:1},
+  {q:"Which word means 'a place where you sleep'?", o:["Kitchen","Bedroom","Bathroom","Garden"], a:1},
+  {q:"Complete: 'He ___ football every weekend.'", o:["play","plays","playing","played"], a:1},
+  {q:"What do you call the meal you eat in the evening?", o:["Breakfast","Lunch","Dinner","Snack"], a:2},
+  {q:"Choose the correct question word: '___ do you live?'", o:["What","Where","Who","Why"], a:1},
+  {q:"What is the opposite of 'easy'?", o:["Hard","Soft","Light","Quick"], a:0},
+  {q:"Complete: 'We ___ watching TV now.'", o:["is","am","are","be"], a:2},
+  {q:"Which animal can fly?", o:["Fish","Bird","Dog","Cow"], a:1},
+  {q:"What is the past tense of 'eat'?", o:["Eated","Ate","Eaten","Eating"], a:1},
+  {q:"Choose the correct article: 'She is ___ doctor.'", o:["a","an","the","no article"], a:0},
+  {q:"January, February, March — these are:", o:["Days","Months","Years","Seasons"], a:1},
+  {q:"What do you use to cut paper?", o:["Spoon","Scissors","Fork","Brush"], a:1},
+  {q:"What is the opposite of 'wet'?", o:["Cold","Dry","Soft","Heavy"], a:1},
+  {q:"Choose the correct sentence:", o:["I doesn't know.","I don't know.","I not know.","I no know."], a:1},
+  {q:"How many months are there in a year?", o:["10","11","12","13"], a:2},
+  {q:"Which one is a vegetable?", o:["Banana","Orange","Carrot","Grape"], a:2},
+  {q:"Complete: 'My parents ___ at home.'", o:["is","are","am","be"], a:1},
+  {q:"What is the plural of 'man'?", o:["Mans","Mens","Men","Manes"], a:2},
+  {q:"What is the opposite of 'strong'?", o:["Weak","Loud","Short","Soft"], a:0},
+  {q:"Complete: 'I ___ speak French.'", o:["can","cans","canning","could not"], a:0},
+  {q:"What time of day is it when the sun sets?", o:["Morning","Noon","Evening","Midnight"], a:2},
+  {q:"Choose the correct preposition: 'The cat is ___ the box.'", o:["on","in","at","by"], a:1},
+  {q:"What do we call a person who flies a plane?", o:["Driver","Pilot","Sailor","Captain"], a:1},
+  {q:"What is the opposite of 'clean'?", o:["Dirty","New","Bright","Soft"], a:0},
+  {q:"Choose the correct sentence:", o:["He have a car.","He haves a car.","He has a car.","He having a car."], a:2},
+  {q:"What is the color of the sun?", o:["Blue","Yellow","Green","Purple"], a:1},
+  {q:"Complete: 'She ___ a letter last night.'", o:["write","writes","wrote","writing"], a:2},
+  {q:"Which word completes: 'There is ___ water in the bottle.'", o:["a","an","some","many"], a:2}
+];
+
+const palette = ["#FF6B6B","#FFC93C","#2EC4B6","#9B5DE5","#4D96FF","#F15BB5","#52B788","#FF8FA3"];
+const total = 30;
+let activeQuestions = [];
+let current = 0;
+let score = 0;
+let results = new Array(total).fill(null);
+let locked = false;
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function prepareQuiz(){
+  const drawn = shuffleArray(questionBank).slice(0, total);
+  activeQuestions = drawn.map(item=>{
+    const order = shuffleArray([0,1,2,3]);
+    return {
+      q: item.q,
+      o: order.map(i=>item.o[i]),
+      a: order.indexOf(item.a)
+    };
+  });
+}
+
+const elQ = document.getElementById('questionText');
+const elOpts = document.getElementById('optionsGrid');
+const elFeedback = document.getElementById('feedback');
+const elNext = document.getElementById('nextBtn');
+const elQCount = document.getElementById('qcount');
+const elScore = document.getElementById('scoreLabel');
+const elCard = document.getElementById('quizCard');
+const elResult = document.getElementById('resultScreen');
+const elRainbow = document.getElementById('rainbow');
+
+function buildRainbow(){
+  elRainbow.innerHTML = "";
+  const cx = 160, cy = 158;
+  const rStart = 14, rStep = (140 - 14) / (total - 1);
+  for(let i=0;i<total;i++){
+    const r = rStart + i * rStep;
+    const path = document.createElementNS("http://www.w3.org/2000/svg","path");
+    path.setAttribute("d", `M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}`);
+    path.setAttribute("fill","none");
+    path.setAttribute("stroke","#E5E1D6");
+    path.setAttribute("stroke-width","3.2");
+    path.setAttribute("stroke-linecap","round");
+    path.setAttribute("id", "arc-"+i);
+    elRainbow.appendChild(path);
+  }
+  const sun = document.createElementNS("http://www.w3.org/2000/svg","circle");
+  sun.setAttribute("cx",160); sun.setAttribute("cy",158); sun.setAttribute("r",10);
+  sun.setAttribute("fill","#FFC93C");
+  elRainbow.appendChild(sun);
+}
+
+function updateArc(index, correct){
+  const path = document.getElementById("arc-"+index);
+  if(!path) return;
+  path.setAttribute("stroke", correct ? palette[index % palette.length] : "#D8D3C5");
+  path.setAttribute("stroke-width", correct ? "4.4" : "3.2");
+}
+
+function renderQuestion(){
+  locked = false;
+  elFeedback.textContent = "";
+  elFeedback.className = "feedback";
+  elNext.classList.remove("show");
+  elQCount.textContent = `Question ${current+1} of ${total}`;
+  elScore.textContent = `Score: ${score}`;
+
+  const item = activeQuestions[current];
+  elQ.textContent = item.q;
+  elOpts.innerHTML = "";
+
+  const letters = ["A","B","C","D"];
+  const colors = [palette[0],palette[4],palette[3],palette[2]];
+
+  item.o.forEach((text, i)=>{
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.style.setProperty("--opt-color", colors[i]);
+    btn.innerHTML = `<span class="badge">${letters[i]}</span><span>${text}</span>`;
+    btn.addEventListener("click", ()=>handleAnswer(i, btn));
+    elOpts.appendChild(btn);
+  });
+}
+
+function handleAnswer(choice, btnEl){
+  if(locked) return;
+  locked = true;
+  const item = activeQuestions[current];
+  const correct = choice === item.a;
+  results[current] = correct;
+  if(correct) score++;
+
+  const allBtns = elOpts.querySelectorAll(".opt");
+  allBtns.forEach((b,i)=>{
+    b.disabled = true;
+    if(i === item.a) b.classList.add("correct");
+    if(i === choice && !correct) b.classList.add("incorrect");
+  });
+
+  elFeedback.textContent = correct ? "Correct! Well done." : `Not quite — the correct answer is "${item.o[item.a]}".`;
+  elFeedback.className = "feedback " + (correct ? "correct" : "incorrect");
+  elScore.textContent = `Score: ${score}`;
+
+  updateArc(current, correct);
+  elNext.classList.add("show");
+  elNext.textContent = current === total-1 ? "See my results" : "Next question";
+}
+
+elNext.addEventListener("click", ()=>{
+  current++;
+  if(current >= total){
+    showResult();
+  } else {
+    renderQuestion();
+  }
+});
+
+function showResult(){
+  elCard.hidden = true;
+  elResult.hidden = false;
+  const pct = Math.round((score/total)*100);
+  document.getElementById("resultScore").textContent = `${score} / ${total}`;
+  document.getElementById("resultPct").textContent = `${pct}% correct`;
+
+  let title, msg, level, color;
+  if(pct >= 90){
+    title = "Outstanding!";
+    level = "B1 · Pre-Intermediate";
+    color = "var(--grape)";
+    msg = "You shine like the morning sun. Your beginner English is rock solid — time to try the next level.";
+  } else if(pct >= 70){
+    title = "Great job!";
+    level = "A2 · Elementary";
+    color = "var(--teal)";
+    msg = "You're getting brighter every day. A little more practice and you'll have this level mastered.";
+  } else if(pct >= 50){
+    title = "Good start!";
+    level = "A1 · Beginner";
+    color = "var(--yellow)";
+    msg = "You know the basics. Review the questions you missed and your rainbow will grow even bigger next time.";
+  } else {
+    title = "Keep going!";
+    level = "A1 · Starter";
+    color = "var(--coral)";
+    msg = "Every expert was once a beginner. Practice a little each day and watch your English — and your rainbow — grow.";
+  }
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultMsg").textContent = msg;
+  const levelEl = document.getElementById("levelBadge");
+  levelEl.textContent = "Your level: " + level;
+  levelEl.style.setProperty("--level-color", color);
+
+  if(pct >= 70 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    launchConfetti();
+  }
+}
+
+function launchConfetti(){
+  for(let i=0;i<28;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "%";
+    c.style.background = palette[Math.floor(Math.random()*palette.length)];
+    c.style.animationDuration = (1.4 + Math.random()*1.2) + "s";
+    c.style.animationDelay = (Math.random()*0.4) + "s";
+    elResult.appendChild(c);
+    setTimeout(()=>c.remove(), 3200);
+  }
+}
+
+document.getElementById("restartBtn").addEventListener("click", ()=>{
+  current = 0; score = 0; results = new Array(total).fill(null);
+  elResult.hidden = true;
+  elCard.hidden = false;
+  prepareQuiz();
+  buildRainbow();
+  renderQuestion();
+});
+
+prepareQuiz();
+buildRainbow();
+renderQuestion();
+</script>
+</body>
+</html>
